@@ -1,0 +1,18 @@
+{
+  "model_type": "pretrained_resnet18_graph_transformer_ensemble",
+  "architecture": "frozen pretrained ResNet-18 224px encoder + 2x2 anatomical graph + 2-layer Transformer + five-fold ensemble",
+  "input_size": 224,
+  "ensemble_size": 5,
+  "future_horizon_months": 24,
+  "training_supervision": "matched OAI X-rays, KL grades, same-visit clinical effusion presence, 24-month clinical effusion presence, pain outcomes",
+  "effusion_label_definition": "positive when clinical bulge sign or patellar tap indicates effusion",
+  "classification_thresholds": {
+    "current_effusion": 0.16130331814289098,
+    "future_effusion": 0.18923930943012238
+  },
+  "risk_thresholds": {
+    "low_below": 0.35,
+    "high_at_or_above": 0.65
+  },
+  "research_only": true
+}

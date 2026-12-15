@@ -1,0 +1,63 @@
+{
+  "results": {
+    "validation_method": "five-fold approximately stratified patient-grouped cross-validation",
+    "matched_samples": 6093,
+    "matched_patients": 3095,
+    "future_effusion": {
+      "auroc": 0.6416487235851872,
+      "average_precision": 0.2615477129949327,
+      "accuracy": 0.6300672903331692,
+      "sensitivity": 0.55765595463138,
+      "specificity": 0.6452830188679245,
+      "precision": 0.24831649831649832,
+      "f1": 0.34362259755387303,
+      "brier_score": 0.13825577285450646,
+      "positive_prevalence": 0.17364188412932874,
+      "majority_baseline_accuracy": 0.8263581158706712,
+      "operating_threshold": 0.18923930943012238
+    },
+    "current_effusion": {
+      "auroc": 0.6407456506714796,
+      "average_precision": 0.2339941718015209,
+      "accuracy": 0.5960938782209092,
+      "sensitivity": 0.6175213675213675,
+      "specificity": 0.5922047702152414,
+      "precision": 0.2155911973144349,
+      "f1": 0.3196018800110589,
+      "brier_score": 0.12575995296761258,
+      "positive_prevalence": 0.1536189069423929,
+      "majority_baseline_accuracy": 0.8463810930576071,
+      "operating_threshold": 0.16130331814289098
+    },
+    "kl_accuracy": 0.4631544395207615,
+    "pain_mae": 1.1661338944189237,
+    "pain_change_mae": 0.8985020853514847,
+    "folds": [
+      {
+        "fold": 1,
+        "validation_samples": 1236,
+        "best_future_auc": 0.625120794559771
+      },
+      {
+        "fold": 2,
+        "validation_samples": 1222,
+        "best_future_auc": 0.6429251059606569
+      },
+      {
+        "fold": 3,
+        "validation_samples": 1220,
+        "best_future_auc": 0.6399292786421499
+      },
+      {
+        "fold": 4,
+        "validation_samples": 1212,
+        "best_future_auc": 0.6694462068340433
+      },
+      {
+        "fold": 5,
+        "validation_samples": 1203,
+        "best_future_auc": 0.6354386839481555
+      }
+    ]
+  }
+}

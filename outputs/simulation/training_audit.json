@@ -1,0 +1,59 @@
+{
+  "disclaimer": "SIMULATION ONLY: trained on invented volume targets, not measured OAI fluid volumes. These values are not patient measurements, validated forecasts, or suitable for medical decisions.",
+  "metrics": {
+    "train": {
+      "rows": 4248,
+      "synthetic_target_mae_ml_current_future": [
+        3.3145441137205767,
+        3.5470937307633443
+      ],
+      "constant_training_mean_mae_ml_current_future": [
+        3.4746251166222875,
+        3.705778504990026
+      ]
+    },
+    "validation": {
+      "rows": 616,
+      "synthetic_target_mae_ml_current_future": [
+        3.5437869370066792,
+        3.6471266503209585
+      ],
+      "constant_training_mean_mae_ml_current_future": [
+        3.695734477562488,
+        3.8404650368130597
+      ]
+    },
+    "test": {
+      "rows": 1229,
+      "synthetic_target_mae_ml_current_future": [
+        3.185975256826659,
+        3.7108387306103703
+      ],
+      "constant_training_mean_mae_ml_current_future": [
+        3.330042412948292,
+        3.802347052222996
+      ]
+    }
+  },
+  "original_inputs_unchanged": true,
+  "protected_input_sha256": {
+    "data/clinical_csv/model_clinical.csv": "27faac1d1124662cfb58e4e3e4260a2540f8a44b9aa12a8b4195fb71ec93c70e",
+    "data/clinical_csv/oai_effusion_training.csv": "99b6e21c4fcca4de72a090f652086990274d622852c8c6d5d65c2ae1c1888715",
+    "data/clinical_csv/raw/allclinical00.csv": "df2d4f1bbf7f6dbe2f289948b9a8b80c996b9f3c2d29d7e9c325370086cd89f2",
+    "data/clinical_csv/raw/allclinical01.csv": "e8311d558b69ce5beffa5d502a0906a99f5d9ca175772f93f91d0d2384db7f73",
+    "data/clinical_csv/raw/allclinical02.csv": "879b7fabeecc26d26b8158427ff95174d50d1bc819e9561d6fc24f8f4b699844",
+    "data/clinical_csv/raw/allclinical03.csv": "0deed714f9f545d691607e7f859075aba302228672612f92086ae7d0ab42a22b",
+    "data/clinical_csv/raw/allclinical04.csv": "aab9d99d562384ed15298acd21312ef0664a3d0687480e8b9044776136fa22e5",
+    "data/clinical_csv/raw/allclinical05.csv": "d1a23a9b93669d4d7398601d46fa5ae04fca0c5a7ffe3fbd68a13311dc4bdaa8",
+    "data/clinical_csv/raw/allclinical06.csv": "e3ca3b8d448325c455ac39d45cd9e8c30b5f2bb6d98969c87f617c390ebe19fe",
+    "data/clinical_csv/raw/allclinical07.csv": "99e516292536487d6574db6f1e91b406fc496e5a557164498f700e773b2c699c",
+    "data/clinical_csv/raw/allclinical08.csv": "010ad4d58507a7fd6a59188166bc787519991d8003375cc25c63eda2b38ab0bd",
+    "data/clinical_csv/raw/allclinical09.csv": "aeccbf08332ea24af679be0f1e902f7a70b3217b75129afe122de06bbb156273",
+    "data/clinical_csv/raw/allclinical10.csv": "6cf5a8ef44e579b9b94c1dbd02885dea1e3d2b7b6655c5b31be74bd6e9964854",
+    "data/clinical_csv/raw/allclinical11.csv": "9214959d227d60c3b54b95593ef25c5fa690a0d885debe429321b702f58d5115",
+    "data/xray_clinical_manifest.csv": "0bd14afe84507f558e920790d2c6e4107b3ed220311291aabd46b407b87cf893",
+    "artifacts/oai_kg_graph_transformer.pt": "fd19f398c620a8b10a3a37bf569ea2ca8dc360e0b893290267c27e17497cc409",
+    "artifacts/oai_kg_graph_transformer.json": "026d7583e86c25db67482364ddb8693367a89c2fb3e93daa8436d2972554e747",
+    "artifacts/oai_effusion_model.json": "bd39c2f0de08d1a5aae614831db0f418cd310595b5a1c9490d5b34e06d078e53"
+  }
+}

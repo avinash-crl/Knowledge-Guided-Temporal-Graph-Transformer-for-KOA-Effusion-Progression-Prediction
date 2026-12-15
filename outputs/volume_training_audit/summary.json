@@ -1,0 +1,79 @@
+{
+  "archive": "C:\\Users\\91780\\Downloads\\archive (2).zip",
+  "file_extensions": {
+    ".png": 8260
+  },
+  "image_count": 8260,
+  "parseable_patient_knee_count": 8260,
+  "candidate_patient_knee_matches": 7477,
+  "verified_image_visits": 0,
+  "volume_training_rows": 0,
+  "severity_training_rows": 0,
+  "status": "BLOCKED_PENDING_MEASUREMENTS_AND_IMAGE_VISIT_METADATA",
+  "warning": "Candidate ID/side links are not verified same-visit matches. Existing baseline assumption is not verified by image filenames. Clinical presence and KL classes are not fluid volumes or effusion severity grades.",
+  "sas_measurement_label_inventory": {
+    "allclinical00.sas7bdat": [
+      {
+        "column": "V00RKEFFB",
+        "label": "EV:Right knee exam: effusion, bulge sign positive"
+      },
+      {
+        "column": "V00RKEFFPT",
+        "label": "EV:Right knee exam: effusion, patellar tap positive"
+      },
+      {
+        "column": "V00LKEFFB",
+        "label": "EV:Left knee exam: effusion, bulge sign positive"
+      },
+      {
+        "column": "V00LKEFFPT",
+        "label": "EV:Left knee exam: effusion, patellar tap positive"
+      }
+    ],
+    "allclinical01.sas7bdat": [],
+    "allclinical02.sas7bdat": [],
+    "allclinical03.sas7bdat": [
+      {
+        "column": "V03RKEFFB",
+        "label": "FU WBK:Right knee exam: effusion, bulge sign positive"
+      },
+      {
+        "column": "V03RKEFFPT",
+        "label": "FU WBK:Right knee exam: effusion, patellar tap positive"
+      },
+      {
+        "column": "V03LKEFFB",
+        "label": "FU WBK:Left knee exam: effusion, bulge sign positive"
+      },
+      {
+        "column": "V03LKEFFPT",
+        "label": "FU WBK:Left knee exam: effusion, patellar tap positive"
+      }
+    ],
+    "allclinical04.sas7bdat": [],
+    "allclinical05.sas7bdat": [],
+    "allclinical06.sas7bdat": [
+      {
+        "column": "V06RKEFFB",
+        "label": "FU WBK:Right knee exam: effusion, bulge sign positive"
+      },
+      {
+        "column": "V06RKEFFPT",
+        "label": "FU WBK:Right knee exam: effusion, patellar tap positive"
+      },
+      {
+        "column": "V06LKEFFB",
+        "label": "FU WBK:Left knee exam: effusion, bulge sign positive"
+      },
+      {
+        "column": "V06LKEFFPT",
+        "label": "FU WBK:Left knee exam: effusion, patellar tap positive"
+      }
+    ],
+    "allclinical07.sas7bdat": [],
+    "allclinical08.sas7bdat": [],
+    "allclinical09.sas7bdat": [],
+    "allclinical10.sas7bdat": [],
+    "allclinical11.sas7bdat": []
+  }
+}

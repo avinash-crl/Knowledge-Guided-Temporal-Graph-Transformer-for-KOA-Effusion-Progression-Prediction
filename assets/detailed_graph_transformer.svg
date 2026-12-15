@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="560" viewBox="0 0 1500 560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbffff"/><stop offset="1" stop-color="#e9faf7"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#087f9f"/><stop offset="1" stop-color="#28cdb7"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#139f99"/></marker>
+    <filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0d5b69" flood-opacity=".14"/></filter>
+    <style>
+      .card{fill:#fff;stroke:#8fd6cb;stroke-width:2;filter:url(#shadow)}.title{font:700 20px Arial,sans-serif;fill:#14394c}.copy{font:14px Arial,sans-serif;fill:#627f8d}.small{font:12px Arial,sans-serif;fill:#688590}.flow{fill:none;stroke:#139f99;stroke-width:4;marker-end:url(#arrow)}.edge{stroke:#27aaa0;stroke-width:4}.attention{stroke:#765fc8;stroke-width:3;stroke-dasharray:8 7}.node{fill:#e7fff9;stroke:#078f88;stroke-width:4}.cls{fill:#f0edff;stroke:#7058c5;stroke-width:4}.num{font:700 17px Arial,sans-serif;fill:#075a67;text-anchor:middle;dominant-baseline:middle}.label{font:700 12px Arial,sans-serif;fill:#35596a;text-anchor:middle}.badge{fill:#e9fbf7;stroke:#9bded3}.badgeText{font:700 13px Arial,sans-serif;fill:#087f83;text-anchor:middle}
+    </style>
+  </defs>
+  <rect x="4" y="4" width="1492" height="552" rx="28" fill="url(#bg)" stroke="#bfe5df" stroke-width="2"/>
+  <text x="45" y="50" class="title">Detailed Graph Transformer pipeline</text>
+  <text x="45" y="76" class="copy">How one knee X-ray becomes an osteoarthritis severity and progression-risk assessment</text>
+
+  <rect class="card" x="35" y="115" width="190" height="310" rx="22"/>
+  <text class="title" x="130" y="153" text-anchor="middle">1. Knee X-ray</text>
+  <text class="copy" x="130" y="179" text-anchor="middle">AP/PA radiograph</text>
+  <rect x="76" y="202" width="108" height="151" rx="12" fill="#e5eeee" stroke="#b3cbcb"/>
+  <path d="M96 225Q130 258 164 225M101 329Q130 294 159 329" fill="none" stroke="#557683" stroke-width="15"/>
+  <rect class="badge" x="62" y="374" width="136" height="30" rx="15"/><text class="badgeText" x="130" y="394">Input: image only</text>
+
+  <path class="flow" d="M225 270H278"/>
+  <rect class="card" x="280" y="115" width="200" height="310" rx="22"/>
+  <text class="title" x="380" y="153" text-anchor="middle">2. ResNet18</text>
+  <text class="copy" x="380" y="179" text-anchor="middle">Pretrained CNN encoder</text>
+  <rect x="321" y="236" width="45" height="82" rx="7" fill="#b9eee5"/><rect x="352" y="218" width="54" height="118" rx="7" fill="#69d2c5"/><rect x="393" y="199" width="57" height="156" rx="7" fill="url(#accent)"/>
+  <text class="small" x="380" y="380" text-anchor="middle">Bone edge • joint space</text>
+  <text class="small" x="380" y="400" text-anchor="middle">Osteophyte • texture</text>
+
+  <path class="flow" d="M480 270H532"/>
+  <rect class="card" x="535" y="95" width="315" height="350" rx="22"/>
+  <text class="title" x="692" y="133" text-anchor="middle">3. Spatial graph reasoning</text>
+  <text class="copy" x="692" y="159" text-anchor="middle">Four pooled regions become connected nodes</text>
+  <line class="edge" x1="615" y1="225" x2="770" y2="225"/><line class="edge" x1="615" y1="225" x2="615" y2="335"/><line class="edge" x1="770" y1="225" x2="770" y2="335"/><line class="edge" x1="615" y1="335" x2="770" y2="335"/>
+  <circle class="node" cx="615" cy="225" r="32"/><circle class="node" cx="770" cy="225" r="32"/><circle class="node" cx="615" cy="335" r="32"/><circle class="node" cx="770" cy="335" r="32"/>
+  <text class="num" x="615" y="225">1</text><text class="num" x="770" y="225">2</text><text class="num" x="615" y="335">3</text><text class="num" x="770" y="335">4</text>
+  <text class="label" x="615" y="274">Upper-left</text><text class="label" x="770" y="274">Upper-right</text><text class="label" x="615" y="385">Lower-left</text><text class="label" x="770" y="385">Lower-right</text>
+  <text class="small" x="692" y="420" text-anchor="middle">Green edges: neighbour information exchange</text>
+
+  <path class="flow" d="M850 270H900"/>
+  <rect class="card" x="902" y="95" width="290" height="350" rx="22"/>
+  <text class="title" x="1047" y="133" text-anchor="middle">4. Transformer attention</text>
+  <text class="copy" x="1047" y="159" text-anchor="middle">Every region can compare with every other</text>
+  <line class="attention" x1="965" y1="225" x2="1129" y2="225"/><line class="attention" x1="965" y1="225" x2="1129" y2="335"/><line class="attention" x1="1129" y1="225" x2="965" y2="335"/><line class="attention" x1="965" y1="335" x2="1129" y2="335"/>
+  <circle class="node" cx="965" cy="225" r="24"/><circle class="node" cx="1129" cy="225" r="24"/><circle class="node" cx="965" cy="335" r="24"/><circle class="node" cx="1129" cy="335" r="24"/><circle class="cls" cx="1047" cy="280" r="34"/><text class="num" x="1047" y="280">CLS</text>
+  <text class="small" x="1047" y="397" text-anchor="middle">2 layers • 4 attention heads</text>
+  <text class="small" x="1047" y="418" text-anchor="middle">One whole-knee representation</text>
+
+  <path class="flow" d="M1192 270H1242"/>
+  <rect class="card" x="1245" y="115" width="220" height="310" rx="22"/>
+  <text class="title" x="1355" y="153" text-anchor="middle">5. Prediction heads</text>
+  <rect class="badge" x="1280" y="190" width="150" height="35" rx="17"/><text class="badgeText" x="1355" y="212">KL grade 0–4</text>
+  <rect class="badge" x="1280" y="238" width="150" height="35" rx="17"/><text class="badgeText" x="1355" y="260">OA severity</text>
+  <rect class="badge" x="1280" y="286" width="150" height="35" rx="17"/><text class="badgeText" x="1355" y="308">Effusion risk</text>
+  <rect class="badge" x="1280" y="334" width="150" height="35" rx="17"/><text class="badgeText" x="1355" y="356">Pain + progression</text>
+  <text class="small" x="1355" y="401" text-anchor="middle">Separate multitask outputs</text>
+
+  <text x="45" y="506" class="copy">Reading key:</text><line class="edge" x1="145" y1="501" x2="195" y2="501"/><text x="210" y="506" class="copy">local graph connection</text><line class="attention" x1="410" y1="501" x2="460" y2="501"/><text x="475" y="506" class="copy">global attention</text><circle class="node" cx="690" cy="501" r="13"/><text x="718" y="506" class="copy">image-region node</text>
+</svg>

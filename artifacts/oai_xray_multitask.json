@@ -1,0 +1,11 @@
+{
+  "model_type": "multi_task_cnn",
+  "input": "single grayscale knee X-ray, resized to 112x112",
+  "training_supervision": "OAI KL grades plus matched clinical effusion and pain outcomes; clinical-teacher distillation",
+  "future_horizon_months": 24,
+  "image_root": "C:\\Users\\91780\\Downloads\\archive (2)",
+  "risk_thresholds": {
+    "low_below": 0.33,
+    "high_at_or_above": 0.66
+  }
+}

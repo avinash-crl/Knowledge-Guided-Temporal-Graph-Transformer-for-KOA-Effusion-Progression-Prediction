@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="800" viewBox="0 0 1800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Two-row Graph Transformer for KOA Severity Analysis architecture</title>
+  <desc id="desc">Two-row left-to-right architecture. The first row contains X-ray input, ResNet18 encoder and regional tokens. A routed connector leads to spatial graph, Transformer and prediction outputs on the second row. The outputs are at the far right. No footer or content appears below the diagram.</desc>
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fcff"/><stop offset="1" stop-color="#edf8f7"/></linearGradient>
+    <linearGradient id="out2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5f8f5"/><stop offset="1" stop-color="#f2fbff"/></linearGradient>
+    <marker id="arrow2" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#078daf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      .title{font:700 31px Arial,sans-serif;fill:#17334b}.sub{font:16px Arial,sans-serif;fill:#627f91}
+      .card{fill:#fff;stroke:#1598c0;stroke-width:2.4}.output{fill:url(#out2);stroke:#0aa597;stroke-width:2.6}
+      .num{fill:#0d326d}.numtxt{font:700 18px Arial,sans-serif;fill:#fff;text-anchor:middle}
+      .head{font:700 21px Arial,sans-serif;fill:#17334b;text-anchor:middle}.body{font:16px Arial,sans-serif;fill:#45657c;text-anchor:middle}
+      .arrow{stroke:#078daf;stroke-width:3;fill:none;marker-end:url(#arrow2)}.plain{stroke:#078daf;stroke-width:3;fill:none}
+      .outhead{font:700 21px Arial,sans-serif;fill:#17334b}.outbody{font:16px Arial,sans-serif;fill:#45657c}
+    </style>
+  </defs>
+  <rect width="1800" height="800" rx="26" fill="url(#bg2)"/>
+  <text x="900" y="53" class="title" text-anchor="middle">Graph Transformer for KOA Severity Analysis</text>
+  <text x="900" y="82" class="sub" text-anchor="middle">Two-layer architecture · image-only inference</text>
+
+  <!-- Layer 1: image input and feature extraction -->
+  <rect x="75" y="130" width="490" height="235" rx="18" class="card"/>
+  <circle cx="103" cy="158" r="19" class="num"/><text x="103" y="164" class="numtxt">1</text>
+  <text x="320" y="171" class="head">X-ray input</text>
+  <rect x="278" y="198" width="84" height="91" rx="9" fill="#152433"/>
+  <path d="M315 208 C304 220 306 231 309 241 L303 255 Q302 267 312 279 L329 279 Q339 267 337 255 L331 241 C334 230 334 219 324 208 Z" fill="#e9eef1"/>
+  <path d="M309 245 Q320 250 332 245 M307 254 Q320 259 334 254 M310 264 Q320 269 331 264" stroke="#788b98" stroke-width="2.5" fill="none"/>
+  <text x="320" y="319" class="body">Single AP/PA knee radiograph</text>
+
+  <path d="M570 247 H642" class="arrow"/>
+  <rect x="650" y="130" width="490" height="235" rx="18" class="card"/>
+  <circle cx="678" cy="158" r="19" class="num"/><text x="678" y="164" class="numtxt">2</text>
+  <text x="895" y="171" class="head">ResNet18 encoder</text>
+  <g fill="#80c8dc" stroke="#1598c0" stroke-width="1.4"><rect x="837" y="204" width="38" height="30" rx="5"/><rect x="883" y="204" width="38" height="30" rx="5"/><rect x="929" y="204" width="28" height="30" rx="5"/><rect x="837" y="244" width="38" height="30" rx="5"/><rect x="883" y="244" width="38" height="30" rx="5"/><rect x="929" y="244" width="28" height="30" rx="5"/></g>
+  <text x="895" y="316" class="body">ImageNet-pretrained, frozen</text><text x="895" y="339" class="body">Feature map: 512 × 7 × 7</text>
+
+  <path d="M1145 247 H1217" class="arrow"/>
+  <rect x="1225" y="130" width="500" height="235" rx="18" class="card"/>
+  <circle cx="1253" cy="158" r="19" class="num"/><text x="1253" y="164" class="numtxt">3</text>
+  <text x="1475" y="171" class="head">Regional tokens</text>
+  <g transform="translate(1431 198)"><rect width="38" height="38" rx="6" fill="#b7e5ef" stroke="#1498ba" stroke-width="2"/><rect x="50" width="38" height="38" rx="6" fill="#d4eef4" stroke="#1498ba" stroke-width="2"/><rect y="48" width="38" height="38" rx="6" fill="#d4eef4" stroke="#1498ba" stroke-width="2"/><rect x="50" y="48" width="38" height="38" rx="6" fill="#b7e5ef" stroke="#1498ba" stroke-width="2"/></g>
+  <text x="1475" y="316" class="body">2 × 2 adaptive pooling</text><text x="1475" y="339" class="body">Four 128-D tokens</text>
+
+  <!-- Routed layer connector: from the end of row 1 back to the start of row 2. -->
+  <path d="M1475 370 V435 H320 V493" class="plain"/>
+  <path d="M320 482 L314 493 L326 493 Z" fill="#078daf"/>
+
+  <!-- Layer 2: graph, attention, and outputs -->
+  <rect x="75" y="505" width="490" height="235" rx="18" class="card"/>
+  <circle cx="103" cy="533" r="19" class="num"/><text x="103" y="539" class="numtxt">4</text>
+  <text x="320" y="546" class="head">Spatial graph</text>
+  <g stroke="#1598c0" stroke-width="4" fill="none"><path d="M277 585 H363 M277 629 H363 M277 585 V629 M363 585 V629"/></g>
+  <g fill="#fff" stroke="#0d83aa" stroke-width="3"><circle cx="277" cy="585" r="11"/><circle cx="363" cy="585" r="11"/><circle cx="277" cy="629" r="11"/><circle cx="363" cy="629" r="11"/></g>
+  <text x="320" y="691" class="body">Fixed four-node grid</text><text x="320" y="714" class="body">Neighbor message passing</text>
+
+  <path d="M570 622 H642" class="arrow"/>
+  <rect x="650" y="505" width="490" height="235" rx="18" class="card"/>
+  <circle cx="678" cy="533" r="19" class="num"/><text x="678" y="539" class="numtxt">5</text>
+  <text x="895" y="546" class="head">Transformer</text>
+  <g transform="translate(839 578)"><rect width="112" height="23" rx="7" fill="#e2f3f8" stroke="#1598c0" stroke-width="1.5"/><rect y="34" width="112" height="23" rx="7" fill="#cbeaf2" stroke="#1598c0" stroke-width="1.5"/><rect y="68" width="112" height="23" rx="7" fill="#b5e2ed" stroke="#1598c0" stroke-width="1.5"/><path d="M56 23 V33 M56 57 V67" stroke="#078daf" stroke-width="2" marker-end="url(#arrow2)"/></g>
+  <text x="895" y="691" class="body">2 layers · 4 attention heads</text><text x="895" y="714" class="body">Class token + four regions</text>
+
+  <path d="M1145 622 H1217" class="arrow"/>
+  <rect x="1225" y="505" width="500" height="235" rx="18" class="output"/>
+  <circle cx="1253" cy="533" r="19" class="num"/><text x="1253" y="539" class="numtxt">6</text>
+  <text x="1475" y="546" class="head">Prediction outputs</text>
+  <line x1="1260" y1="562" x2="1690" y2="562" stroke="#b9ddd9" stroke-width="2"/>
+  <text x="1270" y="590" class="outbody">• KL grade (0–4)</text>
+  <text x="1270" y="617" class="outbody">• Current clinical effusion probability</text>
+  <text x="1270" y="644" class="outbody">• 24-month effusion probability</text>
+  <text x="1270" y="671" class="outbody">• Pain score estimate</text>
+  <text x="1270" y="698" class="outbody">• Pain-change estimate</text>
+</svg>

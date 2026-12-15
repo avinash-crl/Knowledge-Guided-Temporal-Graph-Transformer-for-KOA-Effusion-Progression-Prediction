@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="620" viewBox="0 0 1800 620" role="img" aria-labelledby="title desc">
+  <title id="title">Graph Transformer for KOA Severity Analysis architecture</title>
+  <desc id="desc">A left-to-right pipeline from knee X-ray input through ResNet18, regional tokens, spatial graph, Transformer, and prediction outputs. Clinical labels are used for training supervision only; inference uses one radiograph.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fcff"/><stop offset="1" stop-color="#edf8f7"/></linearGradient>
+    <linearGradient id="out" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5f8f5"/><stop offset="1" stop-color="#f2fbff"/></linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L10,6 L1,11" fill="none" stroke="#078daf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      .title{font:700 31px Arial,sans-serif;fill:#17334b}.sub{font:16px Arial,sans-serif;fill:#627f91}
+      .card{fill:#fff;stroke:#1598c0;stroke-width:2.4}.output{fill:url(#out);stroke:#0aa597;stroke-width:2.6}
+      .num{fill:#0d326d}.numtxt{font:700 18px Arial,sans-serif;fill:#fff;text-anchor:middle}
+      .head{font:700 20px Arial,sans-serif;fill:#17334b;text-anchor:middle}.body{font:16px Arial,sans-serif;fill:#45657c;text-anchor:middle}
+      .arrow{stroke:#078daf;stroke-width:3;fill:none;marker-end:url(#arrow)}.badge{fill:#e8f7fb;stroke:#b4e4ef;stroke-width:1.4}
+      .outhead{font:700 21px Arial,sans-serif;fill:#17334b}.outbody{font:16px Arial,sans-serif;fill:#45657c}
+    </style>
+  </defs>
+  <rect width="1800" height="620" rx="28" fill="url(#bg)"/>
+  <text x="900" y="55" class="title" text-anchor="middle">Graph Transformer for KOA Severity Analysis</text>
+  <text x="900" y="84" class="sub" text-anchor="middle">Single-radiograph inference with clinical-label supervision during training</text>
+
+  <!-- Six stages flow strictly left to right; prediction outputs are at the far right. -->
+  <rect x="35" y="150" width="205" height="258" rx="18" class="card"/>
+  <circle cx="61" cy="176" r="19" class="num"/><text x="61" y="182" class="numtxt">1</text>
+  <text x="137" y="190" class="head">X-ray input</text>
+  <rect x="88" y="218" width="100" height="114" rx="10" fill="#152433"/>
+  <path d="M131 230 C119 245 121 257 125 269 L118 287 Q117 299 128 314 L148 314 Q159 299 156 287 L149 269 C153 256 153 244 141 230 Z" fill="#e9eef1" opacity=".94"/>
+  <path d="M126 273 Q138 279 150 273 M124 283 Q138 289 152 283 M126 294 Q138 299 150 294" stroke="#788b98" stroke-width="3" fill="none"/>
+  <text x="137" y="360" class="body">Single AP/PA</text><text x="137" y="382" class="body">knee radiograph</text>
+
+  <path d="M244 278 H267" class="arrow"/>
+  <rect x="275" y="150" width="220" height="258" rx="18" class="card"/>
+  <circle cx="301" cy="176" r="19" class="num"/><text x="301" y="182" class="numtxt">2</text>
+  <text x="385" y="190" class="head">ResNet18 encoder</text>
+  <rect x="329" y="229" width="110" height="82" rx="10" fill="#e9f6fb" stroke="#1598c0" stroke-width="2"/>
+  <g fill="#80c8dc"><rect x="342" y="242" width="26" height="22" rx="3"/><rect x="374" y="242" width="26" height="22" rx="3"/><rect x="406" y="242" width="20" height="22" rx="3"/><rect x="342" y="271" width="26" height="22" rx="3"/><rect x="374" y="271" width="26" height="22" rx="3"/><rect x="406" y="271" width="20" height="22" rx="3"/></g>
+  <text x="385" y="350" class="body">ImageNet-pretrained</text><text x="385" y="373" class="body">Frozen; 512 × 7 × 7</text>
+
+  <path d="M499 278 H522" class="arrow"/>
+  <rect x="530" y="150" width="220" height="258" rx="18" class="card"/>
+  <circle cx="556" cy="176" r="19" class="num"/><text x="556" y="182" class="numtxt">3</text>
+  <text x="640" y="190" class="head">Regional tokens</text>
+  <g transform="translate(594 225)"><rect width="38" height="38" rx="6" fill="#b7e5ef" stroke="#1498ba"/><rect x="48" width="38" height="38" rx="6" fill="#d4eef4" stroke="#1498ba"/><rect y="48" width="38" height="38" rx="6" fill="#d4eef4" stroke="#1498ba"/><rect x="48" y="48" width="38" height="38" rx="6" fill="#b7e5ef" stroke="#1498ba"/></g>
+  <text x="640" y="350" class="body">2 × 2 adaptive pooling</text><text x="640" y="373" class="body">Four 128-D tokens</text>
+
+  <path d="M754 278 H777" class="arrow"/>
+  <rect x="785" y="150" width="220" height="258" rx="18" class="card"/>
+  <circle cx="811" cy="176" r="19" class="num"/><text x="811" y="182" class="numtxt">4</text>
+  <text x="895" y="190" class="head">Spatial graph</text>
+  <g stroke="#1598c0" stroke-width="4" fill="none"><path d="M856 242 H934 M856 286 H934 M856 242 V286 M934 242 V286"/></g>
+  <g fill="#fff" stroke="#0d83aa" stroke-width="3"><circle cx="856" cy="242" r="12"/><circle cx="934" cy="242" r="12"/><circle cx="856" cy="286" r="12"/><circle cx="934" cy="286" r="12"/></g>
+  <text x="895" y="350" class="body">Fixed four-node grid</text><text x="895" y="373" class="body">Neighbor message passing</text>
+
+  <path d="M1009 278 H1032" class="arrow"/>
+  <rect x="1040" y="150" width="220" height="258" rx="18" class="card"/>
+  <circle cx="1066" cy="176" r="19" class="num"/><text x="1066" y="182" class="numtxt">5</text>
+  <text x="1150" y="190" class="head">Transformer</text>
+  <g transform="translate(1092 231)"><rect width="116" height="27" rx="8" fill="#dff2f8" stroke="#1598c0"/><rect y="39" width="116" height="27" rx="8" fill="#c8eaf2" stroke="#1598c0"/><rect y="78" width="116" height="27" rx="8" fill="#b5e2ed" stroke="#1598c0"/><path d="M58 27 V38 M58 66 V77" stroke="#078daf" stroke-width="2.5" marker-end="url(#arrow)"/></g>
+  <text x="1150" y="365" class="body">2 layers; 4 heads</text><text x="1150" y="388" class="body">Class token + 4 regions</text>
+
+  <path d="M1264 278 H1287" class="arrow"/>
+  <rect x="1295" y="128" width="470" height="304" rx="20" class="output"/>
+  <circle cx="1322" cy="155" r="19" class="num"/><text x="1322" y="161" class="numtxt">6</text>
+  <text x="1360" y="163" class="head" text-anchor="start">Prediction outputs</text>
+  <line x1="1320" y1="184" x2="1740" y2="184" stroke="#b9ddd9" stroke-width="2"/>
+  <circle cx="1332" cy="216" r="5" fill="#0aa597"/><text x="1350" y="222" class="outbody"><tspan font-weight="700">KL grade:</tspan> radiographic grade 0–4</text>
+  <circle cx="1332" cy="257" r="5" fill="#0aa597"/><text x="1350" y="263" class="outbody"><tspan font-weight="700">Current clinical effusion:</tspan> probability</text>
+  <circle cx="1332" cy="298" r="5" fill="#0aa597"/><text x="1350" y="304" class="outbody"><tspan font-weight="700">24-month effusion:</tspan> probability</text>
+  <circle cx="1332" cy="339" r="5" fill="#0aa597"/><text x="1350" y="345" class="outbody"><tspan font-weight="700">Pain score:</tspan> image-derived estimate</text>
+  <circle cx="1332" cy="380" r="5" fill="#0aa597"/><text x="1350" y="386" class="outbody"><tspan font-weight="700">Pain change:</tspan> image-derived estimate</text>
+
+  <rect x="140" y="478" width="1520" height="82" rx="16" fill="#fff8f2" stroke="#ee8b42" stroke-width="2.2"/>
+  <text x="900" y="511" text-anchor="middle" style="font:700 19px Arial,sans-serif;fill:#aa4b18">Clinical-label supervision during training only</text>
+  <text x="900" y="539" text-anchor="middle" style="font:16px Arial,sans-serif;fill:#76513d">OAI clinical records provide target labels; inference uses one X-ray. Effusion probabilities are not measured fluid volumes.</text>
+</svg>

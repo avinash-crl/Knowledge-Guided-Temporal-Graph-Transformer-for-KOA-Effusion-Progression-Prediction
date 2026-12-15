@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "synthetic_labels": true,
+  "disclaimer": "SIMULATION ONLY: trained on invented volume targets, not measured OAI fluid volumes. These values are not patient measurements, validated forecasts, or suitable for medical decisions.",
+  "feature_names": [
+    "kl_p0",
+    "kl_p1",
+    "kl_p2",
+    "kl_p3",
+    "kl_p4",
+    "current_probability",
+    "future_probability_uncalibrated",
+    "pain_normalized",
+    "pain_change_normalized"
+  ],
+  "feature_mean": [
+    0.24361063406465963,
+    0.24810239739352996,
+    0.26246165052773657,
+    0.16621573231658301,
+    0.07960958608674769,
+    0.4931792843448465,
+    0.4811765941915764,
+    0.08342116826043768,
+    0.01393051668317557
+  ],
+  "feature_scale": [
+    0.08716069237097779,
+    0.07981659787586627,
+    0.0640861686667604,
+    0.07843584617024782,
+    0.17355590489810022,
+    0.08245667829277759,
+    0.08668443689288662,
+    0.04506865022178657,
+    0.011458743773432796
+  ],
+  "coefficients": [
+    [
+      5.321809233150161,
+      5.453969268706854
+    ],
+    [
+      -1.3947495398113101,
+      -1.3464397562648676
+    ],
+    [
+      1.1946708053739388,
+      0.5334072034386834
+    ],
+    [
+      0.2509502880394161,
+      0.5369014924714974
+    ],
+    [
+      -0.29537839888671663,
+      -0.3993948874479448
+    ],
+    [
+      0.1918806741461291,
+      0.4131413138217742
+    ],
+    [
+      0.5934490827567482,
+      -0.10006101465523835
+    ],
+    [
+      -0.19168074032779614,
+      0.549210197209255
+    ],
+    [
+      0.906574850735969,
+      0.2085087563055534
+    ],
+    [
+      -0.06802573025634327,
+      -0.23524250569192778
+    ]
+  ],
+  "ridge_alpha": 10.0,
+  "seed": 2026,
+  "illustrative_output_bounds_ml": [
+    0,
+    40
+  ],
+  "nominal_horizon_months": 24,
+  "encoder_sha256": "fd19f398c620a8b10a3a37bf569ea2ca8dc360e0b893290267c27e17497cc409",
+  "label_formula": "clip(2 + 12*presence + 0.8*KL + 0.5*pain + Normal(0,1), 0,40); future uses future presence and clip(pain+pain_change,0,10)",
+  "label_formula_basis": "Arbitrary illustrative assumptions, NOT a validated volume conversion.",
+  "visit_caveat": "Existing image manifest assumes baseline; image-visit provenance remains unverified.",
+  "training_rows": 4248,
+  "total_rows": 6093,
+  "evaluation_caveat": "Scores measure fit to synthetic targets only. They do not measure clinical fluid-volume accuracy; encoder/teacher provenance is inherited from the research prototype.",
+  "synthetic_dataset_sha256": "c8f369880bf3478b9fb45623963dbfeacbe3a9d58d9239610475570e51801782"
+}

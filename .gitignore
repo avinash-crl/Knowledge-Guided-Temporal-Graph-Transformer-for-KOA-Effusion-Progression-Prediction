@@ -1,0 +1,15 @@
+.venv/
+.venv-codex/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/
+.tmp_pptx_inspect/
+checkpoints/
+data/
+tmp/
+*.log
+~$*
+artifacts/improved_xray_tokens.pt
+

@@ -1,0 +1,52 @@
+{
+  "model_type": "logistic_regression",
+  "target": "future clinical effusion presence at 24-month horizon",
+  "features": [
+    "age",
+    "bmi",
+    "pain_score",
+    "womac_score",
+    "current_effusion",
+    "pain_change",
+    "womac_change"
+  ],
+  "medians": {
+    "age": 62.0,
+    "bmi": 28.15,
+    "pain_score": 0.5,
+    "womac_score": 4.0,
+    "current_effusion": 0.0,
+    "pain_change": 0.0,
+    "womac_change": 0.0
+  },
+  "means": {
+    "age": 62.29346138921226,
+    "bmi": 28.563154831199068,
+    "pain_score": 1.0363188785409392,
+    "womac_score": 10.116000575142746,
+    "current_effusion": 0.1593907644547924,
+    "pain_change": -0.04076930539386884,
+    "womac_change": -0.5673846134301606
+  },
+  "scales": {
+    "age": 9.125247108525848,
+    "bmi": 4.736991718473213,
+    "pain_score": 1.5220322521750735,
+    "womac_score": 13.841078722180209,
+    "current_effusion": 0.3660578480418201,
+    "pain_change": 0.9197737329064478,
+    "womac_change": 7.476026396042549
+  },
+  "weights": [
+    0.06546608358621597,
+    -0.03536546975374222,
+    -0.04676742106676102,
+    0.25197896361351013,
+    0.33372780680656433,
+    0.010371264070272446,
+    0.013625259511172771
+  ],
+  "bias": -0.06464514881372452,
+  "threshold": 0.4749999999999999,
+  "seed": 42
+}
